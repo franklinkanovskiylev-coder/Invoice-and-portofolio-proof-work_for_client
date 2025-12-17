@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice INV-2025-2910-1412-001</title>
+    <script>
+        if (!sessionStorage.getItem("visitedLoading")) {
+          sessionStorage.setItem("visitedLoading", "true");
+          window.location.href = "Loading screen.html";
+        }
+      </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-image: url('Border design aircraft vector.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: rgba(255, 255, 255, 0.85);
+            background-blend-mode: overlay;
+            min-height: 100vh;
+
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #4a6fa5;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .invoice-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e74c3c;
+            background-color: #f9f9f9;
+            padding: 5px 10px;
+            display: inline-block;
+            border-radius: 4px;
+        }
+        .details-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .section {
+            flex: 1;
+            min-width: 250px;
+            margin: 0 15px 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #4a6fa5;
+        }
+        .section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        th {
+            background-color: #4a6fa5;
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .status-completed {
+            color: #27ae60;
+            font-weight: bold;
+            background-color: #eafaf1;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .note-box {
+            background-color: #fff8e1;
+            border-left: 4px solid #f1c40f;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .total-box {
+            text-align: right;
+            font-size: 1.3em;
+            font-weight: bold;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 25px 0;
+        }
+        .terms-box {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 25px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .signature-area {
+            margin-top: 50px;
+        }
+        .signature-line {
+            border-top: 1px solid #333;
+            width: 300px;
+            margin-top: 40px;
+            padding-top: 10px;
+        }
+        
+        .price-column {
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .subtotal-row {
+            background-color: #f0f8ff;
+            font-weight: bold;
+            border-top: 2px solid #4a6fa5;
+        }
+        .item-header {
+            background-color: #e8f1f8;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .company-logo {
+            max-height: 80px;
+            max-width: 250px;
+            margin-bottom: 10px;
+        }
+        .payment-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #4a6fa5;
+            gap: 40px;
+        }
+        .payment-info {
+            flex: 1.2;
+            padding-right: 30px;
+        }
+        .payment-qr {
+            flex: 0 0 auto;
+            text-align: center;
+        }
+        .qr-code:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #4a6fa5;
+        }
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            border: 3px solid #2c3e50;
+            object-fit: cover;
+            border-radius: 10px;
+            padding: 8px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .digital-signature {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .signature-img {
+            max-width: 200px;
+            height: auto;
+            margin: 10px 0;
+        }
+        .payment-instructions {
+            background: #e8f4fc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+        .bank-details {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        
+        .work-proof-section {
+            margin: 40px 0;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        .proof-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            border-bottom: 2px solid #4a6fa5;
+            padding-bottom: 10px;
+        }
+        .project-gallery {
+            margin-bottom: 40px;
+        }
+        .gallery-title {
+            background: #4a6fa5;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 20px 0 15px 0;
+            font-size: 1.1em;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .proof-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .proof-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #4a6fa5;
+        }
+        .image-caption {
+            text-align: center;
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        .screenshot-info {
+            text-align: center;
+            font-size: 0.9em;
+            color: #777;
+            margin-top: 10px;
+            padding: 10px;
+            background: #eef2f7;
+            border-radius: 5px;
+        }
+        
+        @media print {
+            .work-proof-section {
+                page-break-inside: avoid;
+            }
+            .image-grid {
+                page-break-inside: avoid;
+            }
+        }
+        .simple-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            text-align: center;
+        }        
+        .simple-modal img {
+            max-width: 100%;
+            max-height: 90vh;
+            margin-top: 5%;
+            border: 3px solid white;
+            border-radius: 5px;
+        }
+        .loading-screen {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.9);
+        z-index: 10000;
+        text-align: center;
+        }
+        .loading-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        }
+        .loading-gif {
+        width: 100px;
+        height: 100px;
+        }
+        .modal-image-container {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        transition: transform 0.3s;
+        transform-origin: center;
+        max-width: auto;
+        max-height: auto;
+        z-index: 10000
+        }
+        .modal-image-container img {
+        max-width: 90vw;
+        max-height: 80vh;
+        border: 3px solid white;
+        border-radius: 5px;
+        cursor: zoom-in;
+        display: block;
+        margin: 0 auto
+        }
+        .close-btn {
+        position: fixed;
+        top: 20px;
+        right: 30px;
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10000;
+        background: rgba(0,0,0,0.5)
+        }
+        @media print {
+        .print-pdf-section,
+        .close-btn,
+        .proof-image,
+        .qr-code {
+        display: none;
+        }
+        body {
+        background: white;
+        background-image: none;
+        }
+        } 
+    </style>
+</head>
+<body>
+
+    <div class="logo-section">
+        <img src="Logo_business.jpg" alt="Franklin Kanovskiy Lev Designs" class="company-logo">
+        <h2 style="color: #2c3e50; margin-top: 5px;">Franklin Kanovskiy Lev Designs</h2>
+        <p style="color: #666;">Professional 3D Scenery & Livery Design</p>
+    </div>
+
+    <div class="header">
+        <h1>INVOICE</h1>
+        <div class="invoice-number">INV-2025-2910-1412-001</div>
+        <p><strong>Invoice Date:</strong> 14 December 2025</p>
+        <p><strong>Work Duration:</strong> 29 October 2025 - 14 December 2025</p>
+    </div>
+
+    <div class="details-container">
+        <div class="section">
+            <h3>From (Freelancer)</h3>
+            <p><strong>Liberty Alexander Benna</strong><br>
+            <strong>Franklin Kanovskiy Lev Designs</strong><br>
+            3D Scenery & Livery Artist<br>
+            Microsoft Flight Simulator 2020 Specialist<br>
+            Phone: +62 811-7442-173<br>
+            Email: franklinkanovskiylev@gmail.com</p>
+        </div>
+
+        <div class="section">
+            <h3>To (Client)</h3>
+            <p><strong>Louis Morel</strong><br>
+                <div><strong>From:</strong> Jonquière - Saguenay,</div>
+                <div style="padding-left: 45px;">Québec (QC), Canada (CA)</div>
+            <p><strong>Fiverr name: </strong>polaris850khaos</p>
+            <p><strong>Note: </strong>Then the client asks to change the contact or send a direct message via Facebook Messenger from the previous Fiverr account, and make a work agreement or contract via Facebook.</p>
+            <p><strong>Facebook name: </strong>Louis Morel</p>
+        </div>
+    </div>
+
+    <h2>PROJECT DETAILS & COMPLETED WORK</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th width="40%">Project / Item Description</th>
+                <th width="35%">Details</th>
+                <th width="15%" class="price-column">Unit Price</th>
+                <th width="10%">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="item-header">
+                <td colspan="4"><strong>PROJECT 1: Aircraft Livery – C-GNTU & Fix DASH-8</strong></td>
+            </tr>
+            <tr>
+                <td>• Realistic livery repaint</td>
+                <td>Custom paint design with authentic details</td>
+                <td class="price-column">$25.00</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Flight speed & realism adjustment for DASH-8</td>
+                <td>Performance tuning for accurate flight characteristics with file .cfg and coding</td>
+                <td class="price-column">$10.00</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr class="subtotal-row">
+                <td colspan="2"><strong>Subtotal - Aircraft Livery</strong></td>
+                <td class="price-column"><strong>$35.00</strong></td>
+                <td></td>
+            </tr>
+            
+            <tr class="item-header">
+                <td colspan="4"><strong>PROJECT 2: Bagotville Terminal Area Scenery</strong></td>
+            </tr>
+            <tr>
+                <td>• Bagotville Terminal Building Airport Scenery</td>
+                <td>Bagotville airport terminal with reviation</td>
+                <td class="price-column">$250.00</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Flag Building Object</td>
+                <td>Custom flag structure with reviation</td>
+                <td class="price-column">$25.00</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Field Gas Station Near Terminal Scenery</td>
+                <td>Detailed fuel station with reviation</td>
+                <td class="price-column">$25.00</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr class="subtotal-row">
+                <td colspan="2"><strong>Subtotal - Bagotville Scenery</strong></td>
+                <td class="price-column"><strong>$300.00</strong></td>
+                <td></td>
+            </tr>
+            
+            <tr class="item-header">
+                <td colspan="4"><strong>PROJECT 3: Bagotville Area - Custom Scenery Buildings (7 Buildings)</strong></td>
+            </tr>
+            <tr>
+                <td>• Building 1<br>
+                    (Bagotville Fire Department Building Scenery)</td>
+                <td>Custom building with reviation</td>
+                <td class="price-column">$71.50</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Building 2<br>
+                (Left Hangar Bagotville QRA Building Scenery)</td>
+                <td>Custom building with reviation</td>
+                <td class="price-column">$71.50</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Building 3<br>
+                (Right Hangar Bagotville QRA Building Scenery)</td>
+                <td>Custom building with reviation</td>
+                <td class="price-column">$71.50</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Building 4<br>
+                (Green Building Bagotville House Scenery)</td>
+                <td>Custom building with reviation</td>
+                <td class="price-column">$71.50</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Building 5<br>
+                (Air Traffic Control Bagotville (CYBG) Building Scenery)</td>
+                <td>Custom building with reviation</td>
+                <td class="price-column">$71.50</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Building 6<br>
+                (Building neat ATC Bagotville (Office) Scenery)</td>
+                <td>Custom building with reviation</td>
+                <td class="price-column">$71.50</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr>
+                <td>• Building 7<br>
+                (3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery)</td>
+                <td>Custom building with reviation</td>
+                <td class="price-column">$71.00</td>
+                <td><span class="status-completed">Completed</span></td>
+            </tr>
+            <tr class="subtotal-row">
+                <td colspan="2"><strong>Subtotal - Custom Buildings (7 buildings)</strong></td>
+                <td class="price-column"><strong>$500.00</strong></td>
+                <td></td>
+            </tr>
+            
+            <tr style="background-color: #2c3e50; color: white;">
+                <td colspan="2"><strong style="font-size: 1.1em;">GRAND TOTAL</strong></td>
+                <td class="price-column" style="color: white; font-size: 1.2em;">
+                    <strong>$835.00</strong>
+                </td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>Important Notes:</strong>
+        <ul style="margin: 10px 0 0 20px;">
+            <li>Building 8 was not completed due to missing references and was replaced by an unrelated request.</li>
+            <li>All prices are in USD and as previously agreed between both parties.</li>
+            <li>Total amount calculated: $35 + $300 + $500 = $835</li>
+        </ul>
+    </div>
+
+    <div class="total-box">
+        TOTAL AMOUNT DUE: <span style="font-size: 1.5em;">USD $835.00</span><br>
+        <small>(Payment due immediately upon receipt)</small>
+    </div>
+
+    <div class="work-proof-section">
+        <div class="proof-header">
+            <h2 style="margin: 0;">📸 WORK PROOF & SCREENSHOTS</h2>
+            <p style="color: #666; margin-top: 5px;">All screenshots captured in 1366×768 resolution</p>
+        </div>
+        
+        <div class="project-gallery">
+            <div class="gallery-title">PROJECT 1: Aircraft Livery C-GNTU & DASH-8 Fix</div>
+            <div class="image-grid">
+                <div>
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/C-GNTU_at_MSFS2020_(2).jpg" alt="Livery C-GNTU SR-22 Asobo Front View Result on Microsoft Flight Simulator 2020" class="proof-image">
+                    <div class="image-caption">Livery C-GNTU SR-22 Asobo Front View Result on Microsoft Flight Simulator 2020</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/C-GNTU_at_MSFS2020_(3).jpg" alt="Livery C-GNTU SR-22 Asobo Side View Result on Microsoft Flight Simulator 2020" class="proof-image">
+                    <div class="image-caption">Livery C-GNTU SR-22 Asobo Side View Result on Microsoft Flight Simulator 2020</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/C-GNTU_at_MSFS2020_(1).jpg" alt="Livery Details C-GNTU SR-22 Asobo View Result on Microsoft Flight Simulator 2020" class="proof-image">
+                    <div class="image-caption">Livery Details C-GNTU SR-22 Asobo View Result on Microsoft Flight Simulator 2020</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11200).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11201).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11203).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11209).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11210).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11211).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11216).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11218).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11219).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11823).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11824).png" alt="C-GNTU Livery Details" class="proof-image">
+                    <div class="image-caption">Details Progress on workflow Livery C-GNTU SR-22 Asobo and Propeller on Paint.net and Check Progress for Configuration aircraft.cfg, Blender Software for Check review Workflow with inter connect coding layout.jason and manifest.jason for MSFS 2020</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11135).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11137).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11145).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11146).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11149).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11151).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11152).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11154).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11157).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11158).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11164).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11165).png" alt="DASH-8 Performance tuning for accurate flight characteristics" class="proof-image">
+                    <div class="image-caption">Work fix Aircraft Flight speed & realism adjustment for DASH-8 Performance tuning for accurate flight characteristics with file aircraft.cfg, flight_model.cfg, and cockpit.cfg</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11169).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11170).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11171).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11173).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11174).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11176).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11177).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11178).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11180).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11182).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11184).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11185).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11186).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11187).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <img src="Proof of work & image/Livery Aircraft C-GNTU & Adjustment realism speed/Screenshot (11190).png" alt="DASH-8 Cockpit" class="proof-image">
+                    <div class="image-caption">Work fix Additional for DASH-8 Modification Build Create Master Battery Switch Alternator and Generator Switch Engine 1&2 Alternator with Configuration File panel.xml, aircraft.cfg, and Create Dash8_Starter.html</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project-gallery">
+            <div class="gallery-title">PROJECT 2: Bagotville Airport Scenery</div>
+            <div class="image-grid">
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11803).png" alt="Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the front)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the front)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11804).png" alt="Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the left side)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the left side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11805).png" alt="Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the facing the Apron)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the facing the Apron)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11806).png" alt="Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the right side)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the right side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11807).png" alt="Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the top front)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the top front)</div>
+                </div>                                                                
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11808).png" alt="Bagotville Terminal Airport Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the front)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the front)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11809).png" alt="Bagotville Terminal Airport Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the top)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the top)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11810).png" alt="Bagotville Terminal Airport Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the facing the Apron on the night)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the facing the Apron on the night)</div>
+                </div>                                
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11812).png" alt="Bagotville Terminal Airport Building on Software Sketchup work (View from the front)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building on Software Sketchup work (View from the front)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11813).png" alt="Bagotville Terminal Airport Building on Software Sketchup work (View from the top)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building on Software Sketchup work (View from the top)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Airport/Screenshot (11814).png" alt="Bagotville Terminal Airport Building on Software Sketchup work (View from the rear)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Building on Software Sketchup work (View from the rear)</div>
+                </div>                                
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Flag Buildings/Screenshot (11800).png" alt="Flag Building on Model Converter X for MSFS 2020" class="proof-image">
+                    <div class="image-caption">Flag Building on Model Converter X for MSFS 2020</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Flag Buildings/Screenshot (11802).png" alt="Flag Building on Software Blender work" class="proof-image">
+                    <div class="image-caption">Flag Building on Software Blender work</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Gas Station Field Buildings/Screenshot (11815).png" alt="Field Gas Station Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the front facing Apron)" class="proof-image">
+                    <div class="image-caption">Field Gas Station Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the front facing Apron)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Gas Station Field Buildings/Screenshot (11816).png" alt="Field Gas Station Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the side)" class="proof-image">
+                    <div class="image-caption">Field Gas Station Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Gas Station Field Buildings/Screenshot (11817).png" alt="Field Gas Station Building Scenery (Night) on Model Converter X for MSFS 2020" class="proof-image">
+                    <div class="image-caption">Field Gas Station Building Scenery (Night) on Model Converter X for MSFS 2020</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Gas Station Field Buildings/Screenshot (11818).png" alt="Field Gas Station Building Scenery on Software Sketchup work for MSFS 2020 (View from the front)" class="proof-image">
+                    <div class="image-caption">Field Gas Station Building Scenery on Software Sketchup work for MSFS 2020 (View from the front)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Gas Station Field Buildings/Screenshot (11819).png" alt="Field Gas Station Building Scenery on Software Sketchup work for MSFS 2020 (View from the side)" class="proof-image">
+                    <div class="image-caption">Field Gas Station Building Scenery on Software Sketchup work for MSFS 2020 (View from the side)</div>
+                </div>                                                                
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/Screenshot Aerial View for Project.png" alt="Bagotville Terminal Airport Aerial View for Project" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Aerial View for Project</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0001.jpg" alt="Bagotville Terminal Airport Photos References for Project (1)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Photos References for Project (1)</div>
+                </div>
+                <div>             
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0002.jpg" alt="Bagotville Terminal Airport Photos References for Project (2)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Photos References for Project (2)</div>
+                </div>
+                <div>               
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0003.jpg" alt="Bagotville Terminal Airport Photos References for Project (3)" class="proof-image">
+                    <div class="image-caption">Field Gas Stations Photos References for Project (3)</div>
+                </div>
+                <div>               
+                    <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0004.jpg" alt="Bagotville Terminal Airport Photos References for Project (4)" class="proof-image">
+                    <div class="image-caption">Field Gas Stations Terminal Airport Photos References for Project (4)</div>
+                </div>
+                <div>
+                <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0005.jpg" alt="Bagotville Terminal Airport Photos References for Project (5)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Photos References for Project (5)</div>
+                </div> 
+                <div>
+                <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0006.jpg" alt="Bagotville Terminal Airport Photos References for Project (6)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Photos References for Project (6)</div>
+                </div>
+                <div>
+                <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0007.jpg" alt="Bagotville Terminal Airport Photos References for Project (7)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Photos References for Project (7)</div>
+                </div>
+                <div>
+                <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0008.jpg" alt="Bagotville Terminal Airport Photos References for Project (8)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Photos References for Project (8)</div>
+                </div>
+                <div>
+                <img src="Proof of work & image/Bagotville Terminal Buildings/Bagotville Aerial view and reference photos project/IMG-20251216-0009.jpg" alt="Bagotville Terminal Airport Photos References for Project (9)" class="proof-image">
+                    <div class="image-caption">Bagotville Terminal Airport Photos References for Project (9)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project-gallery">
+            <div class="gallery-title">PROJECT 3: Custom Buildings 1-7</div>
+            <div class="image-grid">
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11826).png" alt="Bagotville Fire Department Building Scenery on Software Sketchup work (View from the rear)" class="proof-image">
+                    <div class="image-caption">Bagotville Fire Department Building Scenery on Software Sketchup work (View from the rear)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11827).png" alt="Bagotville Fire Department Building Scenery on Software Sketchup work (View from the front)" class="proof-image">
+                    <div class="image-caption">Bagotville Fire Department Building Scenery on Software Sketchup work (View from the front)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11828).png" alt="Bagotville Fire Department Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the side)" class="proof-image">
+                    <div class="image-caption">Bagotville Fire Department Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11829).png" alt="Bagotville Fire Department Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the side)" class="proof-image">
+                    <div class="image-caption">Bagotville Fire Department Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11858).png" alt="Hangar Bagotville QRA Building Scenery on Software Sketchup work (View from facing the apron forward)" class="proof-image">
+                    <div class="image-caption">Hangar Bagotville QRA Building Scenery on Software Sketchup work (View from facing the apron forward)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11859).png" alt="Hangar Bagotville QRA Building Scenery on Software Sketchup work (View from the top)" class="proof-image">
+                    <div class="image-caption">Hangar Bagotville QRA Building Scenery on Software Sketchup work (View from the top)</div>
+                </div>
+                <div>                  
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11860).png" alt="Hangar Bagotville QRA Building Scenery on Software Sketchup work (View from the rear)" class="proof-image">
+                    <div class="image-caption">Hangar Bagotville QRA Building Scenery on Software Sketchup work (View from the rear)</div>
+                </div>
+                <div>                  
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11830).png" alt="Hangar Bagotville QRA Building Scenery (Day) on Model Converter X for MSFS 2020 (View from facing the apron forward)" class="proof-image">
+                    <div class="image-caption">Hangar Bagotville QRA Building Scenery (Day) on Model Converter X for MSFS 2020 (View from facing the apron forward)</div>
+                </div>                
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11831).png" alt="Hangar Bagotville QRA Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the rear)" class="proof-image">
+                    <div class="image-caption">Hangar Bagotville QRA Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the rear)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11832).png" alt="Hangar Bagotville QRA Building Scenery (Night) on Model Converter X for MSFS 2020 (View from facing the apron forward)" class="proof-image">
+                    <div class="image-caption">Hangar Bagotville QRA Building Scenery (Night) on Model Converter X for MSFS 2020 (View from facing the apron forward)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11833).png" alt="Green Building Bagotville House Scenery on Software Sketchup work (View from the side right)" class="proof-image">
+                    <div class="image-caption">Green Building Bagotville House Scenery on Software Sketchup work (View from the side right)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11834).png" alt="Green Building Bagotville House Scenery on Software Sketchup work (View from the front)" class="proof-image">
+                    <div class="image-caption">Green Building Bagotville House Scenery on Software Sketchup work (View from the front)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11835).png" alt="Green Building Bagotville House Scenery (Day) on Model Converter X for MSFS 2020 (View from the side left)" class="proof-image">
+                    <div class="image-caption">Green Building Bagotville House Scenery (Day) on Model Converter X for MSFS 2020 (View from the side left)</div>
+                </div>          
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11836).png" alt="Green Building Bagotville House Scenery (Day) on Model Converter X for MSFS 2020 (View from the front)" class="proof-image">
+                    <div class="image-caption">Green Building Bagotville House Scenery (Day) on Model Converter X for MSFS 2020 (View from the front)</div>
+                </div>                
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11837).png" alt="Green Building Bagotville House Scenery (Night) on Model Converter X for MSFS 2020 (View from the rear side)" class="proof-image">
+                    <div class="image-caption">Green Building Bagotville House Scenery (Night) on Model Converter X for MSFS 2020 (View from the rear side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11838).png" alt="Green Building Bagotville House Scenery (Day) on Model Converter X for MSFS 2020 (View from the rear side)" class="proof-image">
+                    <div class="image-caption">Green Building Bagotville House Scenery (Day) on Model Converter X for MSFS 2020 (View from the rear side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11839).png" alt="Air Traffic Control Bagotville (CYBG) Building Scenery on Software Sketchup work (View from the rear side)" class="proof-image">
+                    <div class="image-caption">Air Traffic Control Bagotville (CYBG) Building Scenery on Software Sketchup work (View from the rear side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11840).png" alt="Air Traffic Control Bagotville (CYBG) Building Scenery on Software Sketchup work (View from facing the apron forward)" class="proof-image">
+                    <div class="image-caption">Air Traffic Control Bagotville (CYBG) Building Scenery on Software Sketchup work (View from facing the apron forward)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11841).png" alt="Air Traffic Control Bagotville (CYBG) Building Scenery on Software Sketchup work (View from the right side)" class="proof-image">
+                    <div class="image-caption">Air Traffic Control Bagotville (CYBG) Building Scenery on Software Sketchup work (View from the right side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11842).png" alt="Air Traffic Control Bagotville (CYBG) Building Scenery on Software Sketchup work (View from the top of the head)" class="proof-image">
+                    <div class="image-caption">Air Traffic Control Bagotville (CYBG) Building Scenery on Software Sketchup work (View from the top of the head)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11843).png" alt="Air Traffic Control Bagotville (CYBG) Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the rear side)" class="proof-image">
+                    <div class="image-caption">Air Traffic Control Bagotville (CYBG) Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the rear side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11844).png" alt="Air Traffic Control Bagotville (CYBG) Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the top side)" class="proof-image">
+                    <div class="image-caption">Air Traffic Control Bagotville (CYBG) Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the top side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11845).png" alt="Air Traffic Control Bagotville (CYBG) Building Scenery (Night) on Model Converter X for MSFS 2020 (View from facing the apron forward)" class="proof-image">
+                    <div class="image-caption">Air Traffic Control Bagotville (CYBG) Building Scenery (Night) on Model Converter X for MSFS 2020 (View from facing the apron forward)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11846).png" alt="Building neat ATC Bagotville (Office) Scenery on Software Sketchup work (View from the front side)" class="proof-image">
+                    <div class="image-caption">Building neat ATC Bagotville (Office) Scenery on Software Sketchup work (View from the front side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11847).png" alt="Building neat ATC Bagotville (Office) Scenery on Software Sketchup work (View from the rear side)" class="proof-image">
+                    <div class="image-caption">Building neat ATC Bagotville (Office) Scenery on Software Sketchup work (View from the rear side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11848).png" alt="Building neat ATC Bagotville (Office) Scenery on Software Sketchup work (View from the top side)" class="proof-image">
+                    <div class="image-caption">Building neat ATC Bagotville (Office) Scenery on Software Sketchup work (View from the top side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11849).png" alt="Building neat ATC Bagotville (Office) Scenery (Day) on Model Converter X for MSFS 2020 (View from the top right side)" class="proof-image">
+                    <div class="image-caption">Building neat ATC Bagotville (Office) Scenery (Day) on Model Converter X for MSFS 2020 (View from the top right side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11850).png" alt="Building neat ATC Bagotville (Office) Scenery (Night) on Model Converter X for MSFS 2020 (View from the front side)" class="proof-image">
+                    <div class="image-caption">Building neat ATC Bagotville (Office) Scenery (Night) on Model Converter X for MSFS 2020 (View from the front side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11851).png" alt="3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery on Software Sketchup work (View from the top facing front facing apron the right side)" class="proof-image">
+                    <div class="image-caption">3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery on Software Sketchup work (View from the top facing front facing apron the right side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11852).png" alt="3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery on Software Sketchup work (View from the top facing front facing apron the left side)" class="proof-image">
+                    <div class="image-caption">3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery on Software Sketchup work (View from the top facing front facing apron the left side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11853).png" alt="3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery on Software Sketchup work (View from the top facing rear facing parking park the right side)" class="proof-image">
+                    <div class="image-caption">3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery on Software Sketchup work (View from the top facing rear facing parking park the right side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11854).png" alt="3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the front side)" class="proof-image">
+                    <div class="image-caption">3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the front side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11855).png" alt="3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the facing front facing apron side)" class="proof-image">
+                    <div class="image-caption">3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery (Day) on Model Converter X for MSFS 2020 (View from the facing front facing apron side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11856).png" alt="3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the top facing front facing apron the left side)" class="proof-image">
+                    <div class="image-caption">3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the top facing front facing apron the left side)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Screenshot (11857).png" alt="3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the top facing rear facing parking park the front side)" class="proof-image">
+                    <div class="image-caption">3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery (Night) on Model Converter X for MSFS 2020 (View from the top facing rear facing parking park the front side)</div>
+                </div> 
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/Bagotville Area Airport Aerial View for Project (7 Buildings).png" alt="Bagotville Area Airport Aerial View for Project (7 Buildings)" class="proof-image">
+                    <div class="image-caption">Bagotville Area Airport Aerial View for Project (7 Buildings)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/IMG-20251126-0063.jpg" alt="Bagotville Area Airport (Fire Department Building Scenery)-Photos References for Project (1)" class="proof-image">
+                    <div class="image-caption">Bagotville Area Airport (Fire Department Building Scenery)-Photos References for Project (1)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/IMG-20251126-0018.jpg" alt="Bagotville Area Airport (Hangar Bagotville QRA Left and Right Building Scenery)-Photos References for Project (2&3)" class="proof-image">
+                    <div class="image-caption">Bagotville Area Airport (Hangar Bagotville QRA Left and Right Building Scenery)-Photos References for Project (2&3)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/IMG-20251216-0017.jpg" alt="Bagotville Area Airport (Green Building Bagotville House Scenery)-Photos References for Project (4)" class="proof-image">
+                    <div class="image-caption">Bagotville Area Airport (Green Building Bagotville House Scenery)-Photos References for Project (4)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/IMG-20251201-0020.jpg" alt="Bagotville Area Airport (Air Traffic Control Bagotville (CYBG) Building Scenery)-Photos References for Project (5)" class="proof-image">
+                    <div class="image-caption">Bagotville Area Airport (Air Traffic Control Bagotville (CYBG) Building Scenery)-Photos References for Project (5)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/IMG-20251205-0013.jpg" alt="Bagotville Area Airport (Building neat ATC Bagotville (Office) Scenery)-Photos References for Project (6)" class="proof-image">
+                    <div class="image-caption">Bagotville Area Airport (Building neat ATC Bagotville (Office) Scenery)-Photos References for Project (6)</div>
+                </div>
+                <div>
+                    <img src="Proof of work & image/Buildings 1-7/IMG-20251126-0059.jpg" alt="Bagotville Area Airport 3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery-Photos References for Project (7)" class="proof-image">
+                    <div class="image-caption">Bagotville Area Airport 3EMA the 3 Air Maintenance Squadron (3 AMS) Hangar (Canadian Forces Base Bagotville) Building Scenery-Photos References for Project (7)</div>
+                </div>                                                                                                                                                                                                                                                                                                            
+            </div>
+        </div>
+        
+        <div class="screenshot-info">
+            <strong>📋 Total Screenshots Proof my Work Included:</strong> 114 images (1366×768 resolution)<br>
+            <strong>🕒 Capture Dates my work:</strong> October 29 - December 14, 2025<br>
+            <strong>🎮 Platform Simulator:</strong> Microsoft Flight Simulator 2020<br>
+            <strong>📁 Files Delivered Via:</strong> Modsfire (modsfire.com)
+        </div>
+    </div>
+
+    <div class="payment-instructions">
+        <h3 style="margin-top: 0; color: #2c3e50;">💳 Payment Instructions</h3>
+        <p>You can transfer the payment by scanning the QR Code or sending payment via the methods below:</p>
+    </div>
+
+    <div class="payment-section">
+        <div class="payment-info">
+            <h3 style="color: #2c3e50; margin-top: 0;">Payment Methods & Details</h3>
+            
+            <div class="bank-details" style="margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                    <div style="background: #0070ba; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-right: 10px;img=srg">P</div>
+                    <div style="font-weight: bold; font-size: 1.1em;">PayPal (Recommended)</div>
+                </div>
+                <div style="padding-left: 34px;">
+                    <strong>Email:</strong> franklinkanovskiylev@gmail.com<br>
+                    <strong>Account Name:</strong> LIBERTY ALEXANDER BENNA<br>
+                    <strong>Phone:</strong> +62 811-7442-173<br>
+                    <strong>Amount:</strong> USD $835.00
+                </div>
+            </div>
+            
+            <div class="bank-details" style="margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                    <div style="background: #40c556; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-right: 10px;">W</div>
+                    <div style="font-weight: bold; font-size: 1.1em;">Wise Transfer</div>
+                </div>
+                <div style="padding-left: 34px;">
+                    <strong>Email:</strong> franklinkanovskiylev@gmail.com<br>
+                    <strong>Phone:</strong> +62 811-7442-173<br>
+                    <strong>Account Name:</strong> LIBERTY ALEXANDER BENNA
+                </div>
+            </div>
+            
+            <div class="bank-details" style="margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                    <div style="background: #1b4e9b; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-right: 10px;">B</div>
+                    <div style="font-weight: bold; font-size: 1.1em;">Bank Transfer (Indonesia) for (via Wise Transfer)</div>
+                </div>
+                <div style="padding-left: 34px;">
+                    <strong>Bank:</strong> Bank Central Asia (BCA) for (via Wise Transfer)<br>
+                    <strong>Account Name:</strong> LIBERTY ALEXANDER BENNA<br>
+                    <strong>Account Number:</strong> 7870593541<br>
+                    <strong>SWIFT Code:</strong> CENAIDJA<br>
+                    <strong>Bank Country:</strong> Indonesia
+                </div>
+            </div>
+            
+            <div class="bank-details" style="margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                    <div style="background: #53ae94; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-right: 10px;">C</div>
+                    <div style="font-weight: bold; font-size: 1.1em;">Cryptocurrency (USDT)</div>
+                </div>
+                <div style="padding-left: 34px;">
+                    
+                    <div style="margin-bottom: 12px;">
+                        <div style="font-weight: bold; color: #27ae60; margin-bottom: 5px;">
+                            • TRC20 – Recommended (Lower Fees)
+                        </div>
+                        <div style="padding-left: 15px; font-size: 0.95em;">
+                            <strong>Network:</strong> TRC20 (TRON)<br>
+                            <strong>Wallet Address:</strong><br>
+                            <div style="font-family: 'Courier New', monospace; background: #f8f9fa; padding: 6px 10px; border-radius: 4px; margin-top: 3px; border: 1px solid #ddd; word-break: break-all;">
+                                TDL6MfUz9jNUYzsr9N3JWE7PcNXvpZMGwq
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div style="font-weight: bold; color: #f39c12; margin-bottom: 5px;">
+                            • ERC20 – Alternative
+                        </div>
+                        <div style="padding-left: 15px; font-size: 0.95em;">
+                            <strong>Network:</strong> ERC20 (Ethereum)<br>
+                            <strong>Wallet Address:</strong><br>
+                            <div style="font-family: 'Courier New', monospace; background: #f8f9fa; padding: 6px 10px; border-radius: 4px; margin-top: 3px; border: 1px solid #ddd; word-break: break-all;">
+                                0xc15fd073478ccbcb25225b6968bf57bd18372401
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+                <strong>Important:</strong> Please include invoice number <strong>INV-2025-2910-1412-001</strong> in payment description.
+            </p>
+        </div>
+        
+        <div class="payment-qr">
+            <h3 style="color: #2c3e50; margin-top: 0; margin-bottom: 20px; text-align: center;">Scan QR Code to Pay</h3>
+            
+            <div style="text-align: center; margin-bottom: 25px;">
+                <h4 style="color: #0070ba; margin-top: 0; margin-bottom: 10px;">PayPal</h4>
+                <img src="Paypal_barcode.jpg" alt="PayPal QR Code" class="qr-code">
+                <p style="margin-top: 10px; font-size: 0.9em;">
+                    Scan with PayPal App
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 25px;">
+                <h4 style="color: #27ae60; margin-top: 0; margin-bottom: 10px;">USDT (TRC20)</h4>
+                <img src="Wallet_Tron_(TRC20).png" alt="Wallet USDT (TRC20) Code" class="qr-code">
+                <p style="margin-top: 10px; font-size: 0.9em;">
+                    Scan with Crypto App<br>
+                    <small>Network: TRON (Recommended)</small>
+                </p>
+            </div>
+            
+            <div style="text-align: center;">
+                <h4 style="color: #f39c12; margin-top: 0; margin-bottom: 10px;">USDT (ERC20)</h4>
+                <img src="Wallet_Ethereum_(ERC20).png" alt="Wallet Ethereum (ERC20) Code" class="qr-code">
+                <p style="margin-top: 10px; font-size: 0.9em;">
+                    Scan with Crypto App<br>
+                    <small>Network: Ethereum</small>
+                </p>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="terms-box">
+        <h3>PAYMENT TERMS & DELIVERY CONFIRMATION</h3>
+        <p><strong>Payment Terms:</strong></p>
+        <ul>
+            <li>Payment is due <strong>immediately</strong> upon receipt of this invoice.</li>
+            <li>Payment for completed work <strong>cannot be conditional</strong> on external purchases or unrelated requests.</li>
+            <li>Once payment is confirmed, I will send official receipt.</li>
+        </ul>
+        <p><strong>Delivery Confirmation:</strong><br>
+        All project files have been shared and delivered to the client via Modsfire (modsfire.com).<br>
+        Screenshots above serve as proof of work completion.</p>
+    </div>
+
+    <div class="print-pdf-section" style="margin: 40px 0; text-align: center; padding: 25px; border-radius: 10px; border: 2px solid #4a6fa5;">
+    <h3 style="color: #2c3e50; margin-top: 0;">📄 Save / Print Invoice</h3>
+    
+    <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+        <button onclick="printInvoice()" style="background: #4a6fa5; color: white; border: none; padding: 12px 25px; border-radius: 5px; font-size: 16px; cursor: pointer;">
+            🖨️ Print Invoice
+        </button>
+        
+        <button onclick="saveAsPDF()" style="background: #e74c3c; color: white; border: none; padding: 12px 25px; border-radius: 5px; font-size: 16px; cursor: pointer;">
+            📥 Save as PDF
+        </button>
+    </div>
+    
+    <p style="margin-top: 15px; font-size: 0.9em; color: #777;">
+        <strong>Note:</strong> Choose "Save as PDF" in for the PDF file or physical print
+    </p>
+    </div>
+
+    <p>Thank you for your cooperation.<br>
+    Please confirm when payment has been sent.</p>
+
+    <div class="signature-area">
+        <div class="digital-signature">
+            <p><strong>Authorized Signature:</strong></p>
+            <img src="My_signature.png" alt="Digital Signature" class="signature-img">
+            <p><strong>Liberty Alexander Benna</strong></p>
+            <p><em>Owner - Franklin Kanovskiy Lev Designs</em><br>
+            3D Scenery & Livery Artist</p>
+            <p style="font-size: 0.9em; color: #666;">Date: 14 December 2025</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>This is a digitally created invoice. No physical copy required.</p>
+        <p>Invoice ID: INV-2025-2910-1412-001 | For questions: franklinkanovskiylev@gmail.com</p>
+    </div>
+
+    </script>
+    <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+        <img src="Loading Screen.gif" alt="Loading..." class="Loading Screen.gif">
+        <p style="color: white; margin-top: 10px;">Loading...</p>
+    </div>
+    </div>
+
+    <div id="myModal" class="simple-modal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    
+    <div class="modal-image-container" id="imageContainer">
+        <img id="modalImage">
+    </div>
+    </div>
+
+    <script>
+        let currentScale = 1;
+        const imageContainer = document.getElementById('imageContainer');
+        const modalImage = document.getElementById('modalImage');
+        const loadingScreen = document.getElementById('loadingScreen');
+        function showLoading() {
+        loadingScreen.style.display = 'block';
+        }
+        function hideLoading() {
+        setTimeout(function() {
+        loadingScreen.style.display = 'none';
+         }, 10000);
+        }
+        function openModal(imgSrc) {
+        showLoading();
+        currentScale = 1;
+        imageContainer.style.transform = 'translate(-50%, -50%) scale(1)';
+        document.getElementById('myModal').style.display = 'block';
+        modalImage.style.display = 'none';
+        modalImage.onload = function() {
+        setTimeout(function() {
+            modalImage.style.display = 'block';
+            hideLoading();
+        }, 10000);
+    };    
+        modalImage.onerror = function() {
+        hideLoading();
+        alert('Image cannot be loaded');
+        closeModal();
+    };    
+        modalImage.src = imgSrc;
+        }
+        function closeModal() {
+        document.getElementById('myModal').style.display = 'none';
+        hideLoading();
+        }
+        document.getElementById('myModal').addEventListener('wheel', function(e) {
+        e.preventDefault();    
+      if (e.deltaY < 0) {
+        currentScale += 0.1;
+    } else {
+        currentScale -= 0.1;
+    }
+        currentScale = Math.min(Math.max(0.5, currentScale), 5);    
+        imageContainer.style.transform = `translate(-50%, -50%) scale(${currentScale})`;
+   });
+        document.onkeydown = function(e) {
+        if (e.key === "Escape") {
+        closeModal();
+    }
+        };
+        document.getElementById('myModal').onclick = function(e) {
+        if (e.target === this || e.target.classList.contains('close-btn')) {
+        closeModal();
+    }
+        };
+        window.onload = function() {
+        var proofImages = document.querySelectorAll('.proof-image');
+        proofImages.forEach(function(img) {
+        img.onclick = function() {
+        openModal(this.src);
+        };
+    });
+    
+        var qrImages = document.querySelectorAll('.qr-code');
+        qrImages.forEach(function(img) {
+        img.onclick = function() {
+        openModal(this.src);
+        };
+    });
+    
+        var closeBtn = document.createElement('span');
+        closeBtn.className = 'close-btn';
+        closeBtn.innerHTML = '&times;';
+        closeBtn.onclick = closeModal;
+        document.getElementById('myModal').appendChild(closeBtn);
+        };
+        function printInvoice() {
+        showPrintLoading();
+        setTimeout(function() {
+        hidePrintLoading();
+        window.print();
+    }, 800);
+        }
+        function saveAsPDF() {
+        showPrintLoading();
+        setTimeout(function() {
+        hidePrintLoading();
+        window.print();
+    }, 800);
+        }
+
+        function showPrintLoading() {
+        document.getElementById('loadingScreen').style.display = 'block';
+        document.querySelector('.loading-content p').textContent = 'Preparing document for print...';
+        }
+        function hidePrintLoading() {
+       document.getElementById('loadingScreen').style.display = 'none';
+    document.querySelector('.loading-content p').textContent = 'Loading...';
+    document.getElementById('myModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
